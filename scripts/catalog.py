@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKETPLACE = "codex-plugin-marketplace"
+MARKETPLACE = "glimake-marketplace"
 
 
 def main() -> None:

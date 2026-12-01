@@ -1,7 +1,7 @@
 {
-  "name": "codex-plugin-marketplace",
+  "name": "glimake-marketplace",
   "interface": {
-    "displayName": "Codex Plugin Marketplace"
+    "displayName": "Glimake Marketplace"
   },
   "plugins": [
     {
@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/HonkyMan/telegram-local-mcp.git",
         "path": "./packages/telegram-local-mcp",
-        "sha": "3e00481a01043e9e0c60d08f0194a28869ff2df2"
+        "sha": "36240e144f334534c21de2c0e9887de571d37c42"
       },
       "policy": {
         "installation": "AVAILABLE",
