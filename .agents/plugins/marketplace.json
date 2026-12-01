@@ -1,0 +1,22 @@
+{
+  "name": "codex-plugin-marketplace",
+  "interface": {
+    "displayName": "Codex Plugin Marketplace"
+  },
+  "plugins": [
+    {
+      "name": "telegram-local-mcp",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/HonkyMan/telegram-local-mcp.git",
+        "path": "./packages/telegram-local-mcp",
+        "sha": "3e00481a01043e9e0c60d08f0194a28869ff2df2"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
