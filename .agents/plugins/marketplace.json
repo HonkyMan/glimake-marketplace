@@ -16,7 +16,25 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Productivity",
+      "interface": {
+        "displayName": "Local Telegram Connector",
+        "shortDescription": "Your Telegram profiles, on your computer",
+        "developerName": "Telegram Local MCP contributors",
+        "brandColor": "#229ED9",
+        "defaultPrompt": [
+          "Set up my Telegram account locally.",
+          "Find a conversation in my Telegram.",
+          "Check the Telegram connection."
+        ],
+        "longDescription": "Connect and switch Telegram profiles in a local setup page. Read and search conversations in the active profile. Credentials and sessions stay in your OS credential store. Replies require approval in your own terminal."
+      },
+      "keywords": [
+        "telegram",
+        "mcp",
+        "local",
+        "privacy"
+      ]
     },
     {
       "name": "vps-security",
