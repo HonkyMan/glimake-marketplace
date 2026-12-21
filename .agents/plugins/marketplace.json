@@ -17,6 +17,20 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "vps-security",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/HonkyMan/vps-security.git",
+        "path": "./packages/vps-security",
+        "sha": "a12d42c731c684d3284b1c63bf358f13a47fb309"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
     }
   ]
 }
