@@ -1,37 +1,44 @@
 # Glimake Marketplace
 
-Публичный каталог плагинов Codex. Сейчас в нём доступен
-[Local Telegram Connector](https://github.com/HonkyMan/telegram-local-mcp).
-Плагин ищет сообщения и чаты в выбранном Telegram-профиле, собирает контекст
-непрочитанного и готовит черновики ответов. Он запускается локально на macOS и
-Linux на ARM64 и x64.
+Публичный каталог плагинов Codex. Подключите его один раз, затем устанавливайте нужные плагины из карточек.
 
 ## Установка
 
-В Codex откройте **Plugins → Add marketplace** и добавьте адрес:
+1. В Codex откройте **Plugins → Add marketplace** и укажите [https://github.com/HonkyMan/glimake-marketplace.git](https://github.com/HonkyMan/glimake-marketplace.git).
+2. Откройте **Glimake Marketplace**, выберите плагин и нажмите **Install**.
+3. Откройте новый локальный чат и опишите задачу.
 
-```text
-https://github.com/HonkyMan/glimake-marketplace.git
-```
+| Плагин | Возможности | Клиенты |
+|---|---|---|
+| [Local Telegram Connector](https://github.com/HonkyMan/telegram-local-mcp) | Поиск сообщений и чатов, история, непрочитанные сообщения и черновики ответов. Вход в Telegram через локальное окно. | macOS и Linux, ARM64 и x64 |
+| [VPS Security](https://github.com/HonkyMan/vps-security) | Проверка и подготовка Ubuntu Server 24.04 LTS. Пример запроса — «Купил сервер, подготовь его под VPN». Данные доступа вводятся в локальном окне. | macOS, Linux и Windows, ARM64 и x64 |
 
-Откройте **Glimake Marketplace → Local Telegram Connector → Install**.
-В новом локальном чате попросите Codex настроить Telegram Local. Вход в Telegram
-выполняется в локальном браузере.
+Если каталог уже подключён, обновите его для получения новых записей. Новый плагин появится в списке доступных для установки. Каждый плагин устанавливается отдельно.
 
-Тот же каталог можно подключить из терминала:
+### Codex CLI
+
+Для первой регистрации и установки выбранного плагина используйте
 
 ```sh
 codex plugin marketplace add https://github.com/HonkyMan/glimake-marketplace.git
-codex plugin add telegram-local-mcp@glimake-marketplace
+codex plugin add vps-security@glimake-marketplace
 ```
 
-Для обновления каталога выполните `codex plugin marketplace upgrade glimake-marketplace`.
-Самостоятельные ZIP-пакеты опубликованы в [релизах плагина](https://github.com/HonkyMan/telegram-local-mcp/releases).
+Для Telegram команда установки — `codex plugin add telegram-local-mcp@glimake-marketplace`. Чтобы проверить обновления существующей подписки, выполните `codex plugin marketplace upgrade glimake-marketplace`.
 
-## Обновление каталога
+## Для сопровождающих
 
-[Манифест](.agents/plugins/marketplace.json) указывает на полный SHA сборочного
-коммита в репозитории плагина и на путь к его пакету. Чтобы обновить плагин в
-каталоге, замените SHA после публикации и проверки нового пакета. Сохраняйте
-идентификатор `glimake-marketplace`, по которому Codex находит подписку.
-Проверьте манифест командой `python3 scripts/catalog.py`.
+В [манифесте](.agents/plugins/marketplace.json) сохраняйте идентификатор `glimake-marketplace`. Одна запись соответствует одному опубликованному репозиторию `HonkyMan/<имя плагина>`. Для установки используется `git-subdir` с путём `./packages/<имя плагина>` и полным SHA коммита готовой сборки. Тег `codex-package-vX.Y.Z` должен указывать на этот коммит. Тег `vX.Y.Z` предназначен для исходников.
+
+Перед обновлением убедитесь, что релиз опубликован. Измените запись в манифесте, выполните команду `--record` для нужной версии и проверьте все изменения в [описи пакетов](packages.lock.json). Опись фиксирует пути, режимы файлов и SHA-256. Ниже приведён пример для VPS Security.
+
+```sh
+python3 scripts/catalog.py --record vps-security 0.1.9
+git diff -- packages.lock.json
+python3 -m unittest discover -s scripts -p 'test_*.py'
+python3 scripts/catalog.py --install vps-security
+```
+
+В PR включите манифест, проверенную опись и необходимые изменения документации. CI проверяет теги и содержимое пакетов, затем устанавливает изменённые плагины в изолированных профилях. Для возврата к предыдущей версии восстановите проверенную пару из манифеста и описи.
+
+Ручные загрузки доступны на страницах релизов [Telegram](https://github.com/HonkyMan/telegram-local-mcp/releases) и [VPS Security](https://github.com/HonkyMan/vps-security/releases).

@@ -1,0 +1,52 @@
+{
+  "telegram-local-mcp": {
+    "files": {
+      "LICENSE": "100644:dfc12b2d829344a5ccbf05211f7325c7afb65ce482a6ac76ae60a2e88eda6573",
+      "SECURITY.md": "100644:32f2e6ed1bd7c97e0a5608f32eafe487d2361140040608e503987e34a085c4f6",
+      "assets/telegram-local.png": "100644:9345de4c2132be4788a327b71bd8cf227dda512ad097755c28737895b847afa5",
+      "mcp.json": "100644:752875d605c4cf4ebe5e7e3efa8fb6bb4936357fee07cd4e71e32fa8c55ef1ed",
+      "plugin.json": "100644:26c81c0d067261f61058d6489aa1cef43b6c4b0bb812c828dc0fe7243e344df3",
+      "runtime/linux-arm64/THIRD_PARTY_NOTICES.txt": "100644:a4ffd0ddbd63613929fb5e7bcf1fe48058253897649f48e2b5292a701f23630b",
+      "runtime/linux-arm64/telegram-local": "100755:0f13a08027ed54c4b4463a8e0bca8c1c2acd8a2d653afc89cb89dc7642d0bbbd",
+      "runtime/linux-x64/THIRD_PARTY_NOTICES.txt": "100644:a4ffd0ddbd63613929fb5e7bcf1fe48058253897649f48e2b5292a701f23630b",
+      "runtime/linux-x64/telegram-local": "100755:c1c5f0f2e4e1ca605af91b5a892b8b8d014beca68b86c07a7b0fc33bf9263f10",
+      "runtime/macos-arm64/THIRD_PARTY_NOTICES.txt": "100644:dd8500f1be76e1e27a21fec10784e7c2b200b36228f8579e920a6d48127ce3f0",
+      "runtime/macos-arm64/telegram-local": "100755:b2b1532fe3a4725a9e09d0f62e978e8d625184b9fa12fc0472c20cc051add819",
+      "runtime/macos-x64/THIRD_PARTY_NOTICES.txt": "100644:4488a7eb6f1110d7b98e66f2e49c567910be1e9ca180b891d57056949b1a22ba",
+      "runtime/macos-x64/telegram-local": "100755:d04d883bb125ef55f23c6320aeb64394c47c81609a92dcfda770d938bb5b51f0",
+      "scripts/codex-launch.sh": "100644:7cf82361caf729f3d67b5cf6819c61225714ffee75b65d679f5c52c653c7ab34",
+      "skills/telegram-maintenance/SKILL.md": "100644:1868f989aab861298959a7ccdde7d51ddd919296154e7818cf542368b6ccc6dd",
+      "skills/telegram-setup/SKILL.md": "100644:fb9e8e488303aa9c597261eb2b85791624fe26bb5ee101c20e34b2410d9dfa9d",
+      "skills/telegram-use/SKILL.md": "100644:54e23d3271333f672328d9925c5294dc77de462e7c35315c193410cc182ef731"
+    },
+    "version": "0.3.2"
+  },
+  "vps-security": {
+    "files": {
+      "README.md": "100644:a872c07027b9dc56b06981d520106139ad82cb483642f9a57f4813b4eef5862d",
+      "SHA256SUMS": "100644:dc5a12506b072a61846570d0026befda584d7f745bf8a34bd4ea5d1b19d24b76",
+      "THIRD_PARTY_NOTICES.txt": "100644:f2a59c9b28952cb803e77326e8c6947890f28bf8e1018a8cd1df009cf8302fbc",
+      "assets/logo.png": "100644:04021514e2d859ab199a41d4223e014b0ab9703e6f865b47596bdc2394302144",
+      "bin/darwin-amd64/vpsctl": "100755:8836943704fcffacf004a899bb17b8baa0d8c1fcf41329ef1c94d94bbf2554a9",
+      "bin/darwin-arm64/vpsctl": "100755:fbee206f749f6ccbda94db82c61a7d11132b0901233cc546a636d9c742204eca",
+      "bin/linux-amd64/vpsctl": "100755:e3104018a4071c846ca8cef7b8fd2c81038c697df1b5484eb7f730ffa01f4f94",
+      "bin/linux-arm64/vpsctl": "100755:263c29201508bee5060034573f3c6b98241f608743913df94ad91e2bda95a184",
+      "bin/windows-amd64/vpsctl.exe": "100755:165c328542c6c200006fee8240608d5e1b0fc676525f070a09fc94d07a23a98a",
+      "bin/windows-arm64/vpsctl.exe": "100755:b4aa0a75cc3bc3e7175c002b8e217880a3cbb0c4ae5ba86f7598b9922a655e80",
+      "hooks/hooks.json": "100644:8b9d5f3ffcb84ac264c0f6312a88eeeaac7b5ba467833e64aa9fc5f72c29f890",
+      "plugin.json": "100644:2cc22c6b1fa6c9ea31613143676a5acb44deea5f74eb74cbf10e639f7a6c372c",
+      "references/recovery.md": "100644:30eab677a8957b8626296f7640526603a9540087ab26550133c0d91904e948b5",
+      "references/run.md": "100644:65cda5e11a94fc54b91481389a3f02f45c03cf585d94c8e8a39785a675d81458",
+      "skills/vps-apply/SKILL.md": "100644:cd084ffb43f00a3ff48998b7a975c853dda895a34e3f0b7e84af48f4a9b0ed06",
+      "skills/vps-audit/SKILL.md": "100644:7c6198d4142a99b13630a0d0e49bf71f0de4d334c7be1d06e76ad23c282fe0ce",
+      "skills/vps-diagnose/SKILL.md": "100644:0eb6a0b41618af82ccd61775a07f17cae0b85660c5f81ebbcc3022ccf3547840",
+      "skills/vps-maintain/SKILL.md": "100644:443f3c4f7ff5981b666fc36f6c1b6decbac38039013707046765eee559d317eb",
+      "skills/vps-plan/SKILL.md": "100644:ec05ad6e0fca8446d230803fb7de671fdcad0e0644a2b4e1b41a3e719179074f",
+      "skills/vps-provider/SKILL.md": "100644:535929b8822894b77f6500cd5ef31d078c97bc0198948312c5ee1023ba9bc5ce",
+      "skills/vps-recover/SKILL.md": "100644:da5009a17c0438d722f96912505c89fedf1946e3b15f3d3a7bcc279fca057d4b",
+      "skills/vps-setup/SKILL.md": "100644:8403459e31be100e1e6f5a5ac6d8a2a964896518439e2990baf79e816cd95e07",
+      "skills/vps-verify/SKILL.md": "100644:053eb7a27b990b4c212cd8639ac694a1cd996e431d8140be2d836a802350b293"
+    },
+    "version": "0.1.9"
+  }
+}
