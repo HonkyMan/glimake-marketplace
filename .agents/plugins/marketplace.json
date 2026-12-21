@@ -30,7 +30,28 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Developer Tools"
+      "category": "Developer Tools",
+      "interface": {
+        "displayName": "VPS Security",
+        "shortDescription": "Подготовить или проверить свой VPS",
+        "developerName": "Glimake",
+        "brandColor": "#115750",
+        "defaultPrompt": [
+          "Купил новый сервер на Ubuntu, подготовь его под VPN.",
+          "Хочу VPN, помоги выбрать VPS.",
+          "Только проверь безопасность моего сервера."
+        ],
+        "longDescription": "Подбор, аудит и подготовка Ubuntu VPS с локальным вводом данных доступа.",
+        "websiteUrl": "https://github.com/HonkyMan/vps-security"
+      },
+      "keywords": [
+        "ubuntu",
+        "vps",
+        "vpn",
+        "ssh",
+        "ddos",
+        "hardening"
+      ]
     }
   ]
 }

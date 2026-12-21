@@ -25,7 +25,33 @@ class CatalogTests(unittest.TestCase):
             "com.openai": {"interface": {"logo": "./logo.png"}}}}
         self.files = [("plugin.json", "100644", json.dumps(self.manifest).encode()),
                       ("logo.png", "100644", b"sample")]
-        self.approved = catalog.inventory("example", "0.1.0", self.files)
+        self.approved, _ = catalog.inventory("example", "0.1.0", self.files)
+
+    def test_listing_uses_public_text_only(self):
+        interface = self.manifest["extensions"]["com.openai"]["interface"]
+        interface.update(displayName="Example", shortDescription="An example", developerName="Glimake",
+                         defaultPrompt=["Try this plugin"], screenshots=["./logo.png"])
+        self.manifest.update(keywords=["example"], description="Longer text")
+        generated = catalog.listing(self.manifest)
+        self.assertEqual(generated, {
+            "keywords": ["example"],
+            "interface": {"displayName": "Example", "shortDescription": "An example",
+                          "longDescription": "Longer text", "developerName": "Glimake",
+                          "defaultPrompt": ["Try this plugin"]},
+        })
+        self.files[0] = ("plugin.json", "100644", json.dumps(self.manifest).encode())
+        approved, _ = catalog.inventory("example", "0.1.0", self.files)
+        with patch("catalog.read_git", return_value=self.files):
+            catalog.verify(self.item | generated, approved)
+            for change in ({"keywords": ["unrelated"]}, {"interface": {"displayName": "Stale title"}}):
+                with self.subTest(change=change), self.assertRaisesRegex(ValueError, "listing"):
+                    catalog.verify(self.item | generated | change, approved)
+
+    def test_unexpected_manifest_fields(self):
+        for field in ("skills", "hooks", "mcpServers", "extensions"):
+            doc = self.doc | {"plugins": [self.item | {field: "./unreviewed"}]}
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                catalog.entries(doc)
 
     def test_identity_and_unique_names(self):
         self.assertIn("example", catalog.entries(self.doc))

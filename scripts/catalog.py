@@ -8,6 +8,7 @@ import re
 import subprocess
 import tempfile
 import sys
+import threading
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKETPLACE = "glimake-marketplace"
@@ -36,6 +37,8 @@ def entries(doc):
     result = {}
     for item in doc["plugins"]:
         name = item["name"]
+        if item.keys() - {"name", "source", "category", "policy", "interface", "keywords"}:
+            raise ValueError(f"Unexpected plugin manifest fields in {name}")
         if name in result or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name):
             raise ValueError(f"Duplicate or invalid plugin name: {name!r}")
         source = item["source"]
@@ -124,15 +127,34 @@ def inventory(name, version, files):
         if (not sums or len(sums) != len(expected) or set(sums) != expected
                 or any(not rows[p].startswith("100755:") for p in clients)):
             raise ValueError(f"Invalid native executables or SHA256SUMS for {name}")
-    return {"version": version, "files": rows}
+    return {"version": version, "files": rows}, manifest
+
+
+def listing(manifest):
+    """Codex reads Git package assets only after installation. Expose reviewed text before it."""
+    source = manifest["extensions"]["com.openai"]["interface"]
+    fields = ("displayName", "shortDescription", "developerName", "brandColor", "defaultPrompt")
+    interface = {k: source[k] for k in fields if k in source}
+    for key in ("displayName", "shortDescription"):
+        if not isinstance(interface.get(key), str) or not interface[key].strip():
+            raise ValueError(f"Missing listing {key} in {manifest['name']}")
+    description = source.get("longDescription") or manifest.get("description")
+    if description:
+        interface["longDescription"] = description
+    if manifest.get("homepage") == f"https://github.com/HonkyMan/{manifest['name']}":
+        interface["websiteUrl"] = manifest["homepage"]
+    return {"interface": interface, "keywords": manifest.get("keywords", [])}
 
 
 def verify(item, approved):
     name = item["name"]
     version = approved["version"]
-    actual = inventory(name, version, read_git(name, item["source"], version))
+    actual, manifest = inventory(name, version, read_git(name, item["source"], version))
     if actual != approved:
         raise ValueError(f"{name}: files, permissions or digests differ from the approved release")
+    metadata = {k: item[k] for k in ("interface", "keywords") if k in item}
+    if metadata and metadata != listing(manifest):
+        raise ValueError(f"{name}: listing differs from the package, run --record")
     print(f"Verified {name} {version}, {len(actual['files'])} files", flush=True)
 
 
@@ -153,8 +175,54 @@ def check_cache(root, approved):
         raise ValueError("Unexpected installed package contents")
 
 
-def clean_install(name, approved):
+def check_listing(item, home, env):
+    """Verify what a user sees in Codex before the package is present."""
+    selector = item["name"] + "@" + MARKETPLACE
+    with subprocess.Popen(["codex", "app-server"], cwd=home, env=env, text=True,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as server:
+        def rpc(method, index, params):
+            request = {"method": method, "id": index, "params": params}
+            print(json.dumps(request), file=server.stdin, flush=True)
+            for line in server.stdout:
+                reply = json.loads(line)
+                if reply.get("id") == index:
+                    if "error" in reply:
+                        raise RuntimeError(reply["error"])
+                    return reply["result"]
+            raise RuntimeError("Codex stopped before returning the plugin list")
+
+        timer = threading.Timer(60, server.kill)
+        timer.start()
+        try:
+            rpc("initialize", 1, {"clientInfo": {"name": "glimake_catalog", "version": "1.0"},
+                                  "capabilities": {"experimentalApi": True}})
+            print('{"method":"initialized"}', file=server.stdin, flush=True)
+            data = rpc("plugin/list", 2, {"cwds": [str(home.resolve())], "marketplaceKinds": ["local"],
+                                          "forceRefetch": False})
+        finally:
+            timer.cancel()
+            server.terminate()
+            try:
+                server.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                server.kill()
+    matches = [p for m in data["marketplaces"] if m["name"] == MARKETPLACE
+               for p in m["plugins"] if p["id"] == selector]
+    if data.get("marketplaceLoadErrors") or len(matches) != 1:
+        raise ValueError(f"{selector}: expected exactly one matching card in a clean profile")
+    plugin = matches[0]
+    if plugin["installed"] or plugin["availability"] != "AVAILABLE":
+        raise ValueError(f"{selector}: not available for a clean installation")
+    visible = plugin.get("interface") or {}
+    if "interface" in item and (plugin["keywords"] != item["keywords"]
+                                or any(visible.get(k) != v for k, v in item["interface"].items())):
+        raise ValueError(f"{selector}: unexpected Codex listing before installation")
+    print(f"Confirmed {selector} is visible before installation", flush=True)
+
+
+def clean_install(item, approved):
     """Use a disposable home. Never opt into hooks or start an MCP session."""
+    name = item["name"]
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp)
         state = home / ".codex"
@@ -169,6 +237,7 @@ def clean_install(name, approved):
 
         selector = name + "@" + MARKETPLACE
         cli("marketplace", "add", str(ROOT))
+        check_listing(item, home, env)
         cli("add", selector)
         if selector not in cli("list"):
             raise ValueError(f"Codex could not discover {selector}")
@@ -180,17 +249,20 @@ def clean_install(name, approved):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", nargs=2, metavar=("PLUGIN", "VERSION"),
-                        help="Generate the candidate inventory for review. Never used by CI.")
+                        help="Generate the candidate listing and inventory for review. Never used by CI.")
     parser.add_argument("--install", action="append", default=[], metavar="PLUGIN")
     parser.add_argument("--changed-from", help="Smoke-test installations changed since this base commit")
     args = parser.parse_args()
-    current = entries(decode((ROOT / MANIFEST).read_bytes()))
+    doc = decode((ROOT / MANIFEST).read_bytes())
+    current = entries(doc)
     lock = decode(LOCK.read_bytes()) if LOCK.is_file() else {}
     if args.record:
         name, version = args.record
-        lock[name] = inventory(name, version, read_git(name, current[name]["source"], version))
+        lock[name], manifest = inventory(name, version, read_git(name, current[name]["source"], version))
+        current[name].update(listing(manifest))
+        (ROOT / MANIFEST).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         LOCK.write_text(json.dumps(lock, indent=2, sort_keys=True) + "\n")
-        print(f"Review the new inventory for {name} with git diff")
+        print(f"Review the new listing and inventory for {name} with git diff")
         return
     if current.keys() != lock.keys():
         raise ValueError("Catalog and reviewed package list differ")
@@ -200,13 +272,17 @@ def main():
             raise ValueError("Expected the base commit SHA")
         data = subprocess.check_output(["git", "show", f"{args.changed_from}:{MANIFEST.as_posix()}"], cwd=ROOT)
         old = entries(decode(data))
-        install.update(n for n, item in current.items() if old.get(n) != item)
+        for name, item in current.items():
+            if old.get(name) != item:
+                if "interface" not in item:
+                    raise ValueError(f"{name}: changed entries need a listing, run --record")
+                install.add(name)
     if not install <= current.keys():
         raise ValueError("Unknown plugin requested for install")
     for name, item in current.items():
         verify(item, lock[name])
     for name in sorted(install):
-        clean_install(name, lock[name])
+        clean_install(current[name], lock[name])
 
 
 if __name__ == "__main__":
