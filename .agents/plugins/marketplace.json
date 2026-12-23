@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/HonkyMan/telegram-local-mcp.git",
         "path": "./packages/telegram-local-mcp",
-        "sha": "36240e144f334534c21de2c0e9887de571d37c42"
+        "sha": "07bfb684462056f20c2a03e95f64407548e0ea82"
       },
       "policy": {
         "installation": "AVAILABLE",

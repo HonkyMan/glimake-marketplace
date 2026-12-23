@@ -10,10 +10,12 @@
 
 | Плагин | Возможности | Клиенты |
 |---|---|---|
-| [Local Telegram Connector](https://github.com/HonkyMan/telegram-local-mcp) | Поиск сообщений и чатов, история, непрочитанные сообщения и черновики ответов. Вход в Telegram через локальное окно. | macOS и Linux, ARM64 и x64 |
+| [Local Telegram Connector](https://github.com/HonkyMan/telegram-local-mcp) | Поиск сообщений и чатов, история, непрочитанные сообщения и черновики ответов. Вход в Telegram через локальное окно. | macOS, Linux и Windows 11, ARM64 и x64 |
 | [VPS Security](https://github.com/HonkyMan/vps-security) | Проверка и подготовка Ubuntu Server 24.04 LTS. Пример запроса — «Купил сервер, подготовь его под VPN». Данные доступа вводятся в локальном окне. | macOS, Linux и Windows, ARM64 и x64 |
 
 Если каталог уже подключён, обновите его для получения новых записей. Новый плагин появится в списке доступных для установки. Каждый плагин устанавливается отдельно.
+
+Для всех платформ используется одна карточка Local Telegram Connector. Если плагин уже установлен, после обновления откройте новый локальный чат. В [версии 0.4.0](https://github.com/HonkyMan/telegram-local-mcp/releases/tag/v0.4.0) файлы Windows без подписи Authenticode. Политика устройства может ограничить их запуск. На Windows 11 ARM64 для запуска из каталога нужна встроенная эмуляция x64.
 
 ### Codex CLI
 
