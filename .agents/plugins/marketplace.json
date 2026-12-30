@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/HonkyMan/telegram-local-mcp.git",
         "path": "./packages/telegram-local-mcp",
-        "sha": "41f0f0d352c062e29444aaf4c963a7bdbc9a6ec9"
+        "sha": "9982c6371340e3b44bd659bc816fa74fe3e4e04a"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -19,7 +19,7 @@
       "category": "Productivity",
       "interface": {
         "displayName": "Local Telegram Connector",
-        "shortDescription": "Your Telegram profiles, on your computer",
+        "shortDescription": "Telegram chats and attachments",
         "developerName": "Telegram Local MCP contributors",
         "brandColor": "#229ED9",
         "defaultPrompt": [
@@ -27,7 +27,7 @@
           "Find a conversation in my Telegram.",
           "Check the Telegram connection."
         ],
-        "longDescription": "Connect and switch Telegram profiles in a local setup page. Read and search conversations in the active profile. Credentials and sessions stay in your OS credential store. Replies require approval in your own terminal."
+        "longDescription": "Connect and switch Telegram profiles in a local setup page. Search conversations and inspect selected attachments with permission. Manage an encrypted local cache. Credentials and sessions stay in your OS credential store. Replies require approval in your own terminal."
       },
       "keywords": [
         "telegram",
