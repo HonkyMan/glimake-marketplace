@@ -2,29 +2,29 @@
   "telegram-local-mcp": {
     "files": {
       "LICENSE": "100644:dfc12b2d829344a5ccbf05211f7325c7afb65ce482a6ac76ae60a2e88eda6573",
-      "SECURITY.md": "100644:5dde1a2a6ceb69dea2b93d1b12f69936bb90698a4b462adfe7f1159715009052",
+      "SECURITY.md": "100644:8f75779d5b71c0b9a9a991221adc6e38908a4170964b012f6e769e769d59592d",
       "assets/telegram-local.png": "100644:9345de4c2132be4788a327b71bd8cf227dda512ad097755c28737895b847afa5",
       "mcp.json": "100644:549d7a3f3bc21cc0a889e7edcc1a9c948bba0073c378caee6d8c1caf4eb4cf06",
-      "plugin.json": "100644:7a6fa379180ccc50182255c501bd4fd2e2e66874dd69f7cf390444046a790350",
+      "plugin.json": "100644:ce61c60565ccb5aa0029f538ddeee31045195aa3d30012ab8b9522f331e5b6b5",
       "runtime/launch": "100755:7cf82361caf729f3d67b5cf6819c61225714ffee75b65d679f5c52c653c7ab34",
       "runtime/launch.exe": "100755:70470fffa58083059733e0480b1146178d0cd92151474b618c2c6cded8e18dad",
-      "runtime/linux-arm64/THIRD_PARTY_NOTICES.txt": "100644:d626fd94533a71ba24133df9f7cfbf6601e91a0cb7423941e9443f1638e3af88",
-      "runtime/linux-arm64/telegram-local": "100755:92392a4b84bc625fc8defc3f9645c02d4bfe9f9e1fe1d815c05c3ae7012aa484",
-      "runtime/linux-x64/THIRD_PARTY_NOTICES.txt": "100644:d626fd94533a71ba24133df9f7cfbf6601e91a0cb7423941e9443f1638e3af88",
-      "runtime/linux-x64/telegram-local": "100755:54f50127f041e0bd18a239374e10dba2d928868839cfe0c165d542f7e86c58dd",
-      "runtime/macos-arm64/THIRD_PARTY_NOTICES.txt": "100644:91e7c358e09a99aec4366e0fbcb817dd1bce901b8a4a6c2898f8894bee46c826",
-      "runtime/macos-arm64/telegram-local": "100755:b2144c0979cb51c6b2aee92b0c14f5232ea0d4963c19c4e2ce55ba485f5475ab",
-      "runtime/macos-x64/THIRD_PARTY_NOTICES.txt": "100644:0a89566e805566d5f7299ffd10d6ecef743d69ebc0b2aed855b96c964245fd0f",
-      "runtime/macos-x64/telegram-local": "100755:a98573e7aba086674237e1c2a152fad6d3f8e220294ad20d6cc51ba3999d08af",
-      "runtime/windows-arm64/THIRD_PARTY_NOTICES.txt": "100644:e48142931f025fd52813f42e49730209c327fded931c0c779efe290de4b5734c",
-      "runtime/windows-arm64/telegram-local.exe": "100755:353633689dfd0299fd5a87a1365f77fb42118dc7f6174dad79d800a7d1ec931e",
-      "runtime/windows-x64/THIRD_PARTY_NOTICES.txt": "100644:e48142931f025fd52813f42e49730209c327fded931c0c779efe290de4b5734c",
-      "runtime/windows-x64/telegram-local.exe": "100755:51162a19d629408bdf15d067a524716d618c2cd13b0b6253fb262fbf1ccd5704",
+      "runtime/linux-arm64/THIRD_PARTY_NOTICES.txt": "100644:4c2ecf10c497253fa23bb64ccb216b982ba45bb935d286b54b80bfc3f839f704",
+      "runtime/linux-arm64/telegram-local": "100755:6a0404e5eaddd2c954b3eb39da286dd5b5821174573066dd69dcd454cbb7ec12",
+      "runtime/linux-x64/THIRD_PARTY_NOTICES.txt": "100644:4c2ecf10c497253fa23bb64ccb216b982ba45bb935d286b54b80bfc3f839f704",
+      "runtime/linux-x64/telegram-local": "100755:87e61b7b7a3e7088c137f874b159fe29c522efd680b8ec7b13fa2813dab812a6",
+      "runtime/macos-arm64/THIRD_PARTY_NOTICES.txt": "100644:6f05fa51d7bf8fd60e3afde9875a4e9cb9e69de1786f72c2b50263afa303abec",
+      "runtime/macos-arm64/telegram-local": "100755:cfaf77f8929efae7e84bf9a6bd39de4ffee391ec2f60f1018be1a9bd750fa6d0",
+      "runtime/macos-x64/THIRD_PARTY_NOTICES.txt": "100644:259af9c963ec407751c9028c540d899438e238e2e57ed17773cb0e20cdcd1537",
+      "runtime/macos-x64/telegram-local": "100755:5383df46e991bd6075ac02d9ed84a75023229aecbf266a8792379c788927fa2c",
+      "runtime/windows-arm64/THIRD_PARTY_NOTICES.txt": "100644:4ac8537b6358524db93f2d286073f055f6b4b280ffb239084f68a144ffe8875c",
+      "runtime/windows-arm64/telegram-local.exe": "100755:587367a2d672b7f0dda58a387f32696ae732de44bc038dd40f6cabfcabcbdc73",
+      "runtime/windows-x64/THIRD_PARTY_NOTICES.txt": "100644:ccc9001a81980021f96e2ba0a5aba1bd832e95893bbfb2b41da8748f23af0486",
+      "runtime/windows-x64/telegram-local.exe": "100755:5e9c87377550c7cb1715c3788b06ccb82c7fef261ddfa41bf9e89a95f2ec6cd4",
       "skills/telegram-maintenance/SKILL.md": "100644:ee70737f55e618bb91cd020fbe36fead717a9430d4ff026d35051758e253500a",
       "skills/telegram-setup/SKILL.md": "100644:078e6fb0b24a4fc8909ed884349764ca3f24d74e26c5f50e0bf35d9a490018d0",
-      "skills/telegram-use/SKILL.md": "100644:f807974a23d4cfedb2f8262b2647a3b2bde03ad9d8c2fd6adb6417f822ac012b"
+      "skills/telegram-use/SKILL.md": "100644:c1483ca3632980ff67ea478cd26b15a9c1bc16cf2584917795b38a02ecd666bd"
     },
-    "version": "0.4.1"
+    "version": "0.5.0"
   },
   "vps-security": {
     "files": {
